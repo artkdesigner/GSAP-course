@@ -5,26 +5,50 @@ let newTitle = '';
 let screensValue
 let responsive
 let serviceFirst
-let serviceFirstPrice
+// let serviceFirstPrice
 let serviceSecond
-let serviceSecondPrice
+// let serviceSecondPrice
+let fullPrice
 let allServicePrices;
 let servicePercentPrices;
+let rollbackMessage;
 
 
+
+
+
+
+const checkIsNumber = function(x) {
+    return !isNaN(parseFloat(x)) && isFinite(x)
+}
 
 const asking = function() {
     titleProject = prompt('Название проекта');
     screensValue = prompt('шаблонные, с уникальным дизайном, с анимациями');
     responsive = prompt('Нужна ли адаптивная вёрстка?');
-    serviceFirst = prompt('Какая услуга вам необходима?');
-    serviceFirstPrice = +prompt('Сколько это будет стоить?');
-    serviceSecond = prompt('Какая ещё услуга нужна?');
-    serviceSecondPrice = +prompt('Сколько это будет стоить?');
 }
 
 const getAllServicePrices = function() {
-    return serviceFirstPrice + serviceSecondPrice
+    let sum = 0
+
+    for (let i = 0; i < 2; i++) {
+
+        if (i === 0) {
+            serviceFirst = prompt('Какая услуга вам необходима?', 'Услуга 1')
+        } else if (i === 1) {
+            serviceSecond = prompt('Какая услуга вам необходима?', 'Услуга 2')
+        }
+
+        let textFromPrompt = '';
+
+        while (!checkIsNumber(textFromPrompt) || textFromPrompt === null || textFromPrompt.trim() === '') {
+            textFromPrompt = prompt('Сколько это будет стоить?')
+        }
+        sum = sum + Number(textFromPrompt) 
+
+    }
+
+    return sum
 }
 
 function getFullPrice() {
@@ -61,9 +85,9 @@ function getRollbackMessage() {
 asking();
 allServicePrices = getAllServicePrices()
 fullPrice = getFullPrice();
-servicePercentPrice = getServicePercentPrices();
+servicePercentPrices = getServicePercentPrices();
 newTitle = getTitle();
-RollbackMessage = getRollbackMessage();
+rollbackMessage = getRollbackMessage();
 
 
 
@@ -72,9 +96,7 @@ RollbackMessage = getRollbackMessage();
 console.log('Название проекта:', newTitle);
 console.log('Особенности проекта:', screensValue);
 console.log('Нужна ли адаптивная вёрстка?:', responsive);
-console.log('Какая услуга вам необходима?:', serviceFirst);
-console.log('Стоимость первой услуги:', serviceFirstPrice);
-console.log('Какая ещё услуга нужна?:', serviceSecond);
-console.log('Стоимость второй услуги:', serviceSecondPrice,);
+console.log('Услуга 1:', serviceFirst);
+console.log('Услуга 2:', serviceSecond);
 console.log('Итоговая сумма:', fullPrice);
-console.log('Итоговая сумма за вычетом процента подрядчику:', servicePercentPrice);
+console.log('Итоговая сумма за вычетом процента подрядчику:', servicePercentPrices);
